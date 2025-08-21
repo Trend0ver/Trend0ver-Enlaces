@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis Enlaces</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/3f2c4b5f8d.js" crossorigin="anonymous"></script>
+  <style>
+    /* ===== Reset ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff6f61, #9c27b0, #ff9800);
+      background-size: 300% 300%;
+      animation: gradientMove 12s ease infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      transition: background 0.5s ease;
+    }
+
+    /* Fondo con imagen PNG (opacidad 0.40) */
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('imagen.png') center/cover no-repeat;
+      opacity: 0.40;
+      z-index: 0;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ===== Partículas ===== */
+    .particle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.8);
+      animation: float 12s infinite linear;
+      opacity: 0.7;
+    }
+
+    @keyframes float {
+      from { transform: translateY(110vh) scale(0.5); }
+      to { transform: translateY(-10vh) scale(1.2); }
+    }
+
+    /* ===== Contenedor principal ===== */
+    .container {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 40px 30px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .avatar {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      border: 4px solid rgba(255,255,255,0.3);
+      background: url('./avatar.jpg') center/cover no-repeat;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 30px;
+    }
+
+    /* ===== Botones de enlaces ===== */
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.25);
+      transition: all 0.35s ease;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .link i { font-size: 20px; }
+
+    .link::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.2);
+      transform: translateX(-100%);
+      transition: transform 0.4s ease;
+    }
+
+    .link:hover::before { transform: translateX(0); }
+
+    .link.instagram { background: linear-gradient(45deg, #fd1d1d, #833ab4, #fcb045); }
+    .link.tiktok { background: linear-gradient(45deg, #25f4ee, #fe2c55); }
+    .link.youtube { background: linear-gradient(45deg, #ff0000, #cc0000); }
+    .link.redbubble { background: linear-gradient(45deg, #e91e63, #ff9800); }
+    .link.fanvue { background: linear-gradient(45deg, #00c6ff, #0072ff); }
+
+    .link:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+
+    /* ===== Toggle Dark/Light (Switch) ===== */
+    .toggle {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 70px;
+      height: 36px;
+      border-radius: 50px;
+      background: linear-gradient(45deg, #ff9800, #ff6f61);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      z-index: 2;
+      transition: background 0.4s ease;
+    }
+
+    .toggle i {
+      color: #fff;
+      font-size: 16px;
+      z-index: 2;
+    }
+
+    .circle {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #fff;
+      transition: all 0.4s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    body.dark .toggle {
+      background: linear-gradient(45deg, #333, #111);
+    }
+
+    body.dark .circle {
+      transform: translateX(34px);
+      background: #ffd54f;
+    }
+
+    body.dark {
+      background: #111;
+    }
+
+    body.dark h1, 
+    body.dark .link { color: #eee; }
+  </style>
+</head>
+<body>
+  <!-- Botón modo oscuro/claro tipo switch -->
+  <div class="toggle" id="toggle">
+    <i class="fas fa-moon"></i>
+    <i class="fas fa-sun"></i>
+    <div class="circle"></div>
+  </div>
+
+  <!-- Contenido principal -->
+  <div class="container">
+    <div class="avatar"></div>
+    <h1>Mis Enlaces</h1>
+    <div class="links">
+      <a href="https://www.instagram.com/trend0ver" target="_blank" class="link instagram">
+        <i class="fab fa-instagram"></i> Instagram
+      </a>
+      <a href="https://www.tiktok.com/@trend0ver" target="_blank" class="link tiktok">
+        <i class="fab fa-tiktok"></i> TikTok
+      </a>
+      <a href="https://youtube.com/@trend_0ver" target="_blank" class="link youtube">
+        <i class="fab fa-youtube"></i> YouTube
+      </a>
+      <a href="https://www.redbubble.com/people/Trend0ver/shop" target="_blank" class="link redbubble">
+        <i class="fas fa-store"></i> Redbubble - tienda
+      </a>
+      <a href="https://www.fanvue.com/trevia_oir" target="_blank" class="link fanvue">
+        <i class="fas fa-fire"></i> Fanvue 🔥
+      </a>
+    </div>
+  </div>
+
+  <!-- Partículas -->
+  <script>
+    const body = document.body;
+    for(let i=0; i<25; i++){
+      const particle = document.createElement('div');
+      particle.classList.add('particle');
+      particle.style.left = Math.random()*100 + 'vw';
+      particle.style.animationDuration = (8 + Math.random()*8) + 's';
+      particle.style.background = `hsla(${Math.random()*360},70%,70%,0.8)`;
+      body.appendChild(particle);
+    }
+
+    // Toggle dark mode
+    const toggle = document.getElementById('toggle');
+    toggle.addEventListener('click', () => {
+      body.classList.toggle('dark');
+    });
+  </script>
+</body>
+</html>
